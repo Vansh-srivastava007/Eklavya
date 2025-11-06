@@ -1,96 +1,119 @@
-# Spot the Difference Game
+🎮 Spot the Difference Game
 
-An interactive, web-based educational entertainment application built with HTML, CSS, and JavaScript. The game presents users with two visually similar images displayed side-by-side and challenges them to identify and click on subtle differences between the images.
+An interactive web-based game built with HTML, CSS, and JavaScript. Find differences between two similar images displayed side-by-side!
 
-## Features
+✨ Features
 
-- 🎮 **Interactive Gameplay**: Click on differences between two side-by-side images
-- 📱 **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- ⚙️ **JSON Configuration**: Easy content updates through JSON configuration files
-- 🎯 **Scoring System**: Points for correct answers, penalties for wrong clicks
-- ⏱️ **Timer**: Optional countdown timer with time limit
-- 💡 **Hints**: Get hints to find differences (with point penalty)
-- 🎨 **Themes**: Light and dark mode support
-- 🔊 **Sound Effects**: Audio feedback for game actions
-- 📊 **Statistics**: Track your scores and accuracy
+🎯 Interactive gameplay with click detection
+📱 Responsive design for all devices
+⚙️ JSON-based configuration
+🏆 Scoring system with penalties
+⏱️ Optional countdown timer
+💡 Hint system available
+🎨 Light and dark themes
+🔊 Sound effects
+📊 Score tracking
 
-## Quick Start
+🚀 Quick Start
 
-### Prerequisites
+1. Clone this repository
+2. Start a local web server:
+   python -m http.server 8080
+3. Open http://localhost:8080 in your browser
 
-- A modern web browser (Chrome, Firefox, Safari, Edge - latest 2 versions)
-- A local web server (for development)
+📁 Project Structure
 
-### Installation
-
-1. Clone or download this repository
-2. Open the project directory
-3. Start a local web server:
-
-```bash
-# Using Python
-python -m http.server 8080
-
-# Using Node.js (if http-server is installed)
-npx http-server -p 8080 -o
-
-# Using PHP
-php -S localhost:8080
-```
-
-4. Open your browser and navigate to `http://localhost:8080`
-
-### Running Without a Server
-
-Due to CORS restrictions, you'll need a local server to run the game. The game loads JSON configuration files and images, which requires a proper HTTP server.
-
-## Project Structure
-
-```
 spot-the-difference-game/
-├── index.html              # Main HTML file
-├── css/
-│   ├── style.css          # Main styles
-│   ├── responsive.css     # Responsive design
-│   └── animations.css     # Animations and transitions
-├── js/
-│   ├── main.js           # Application entry point
-│   ├── game.js           # Core game logic
-│   ├── config-loader.js  # JSON configuration loader
-│   ├── ui-controller.js  # UI management
-│   ├── score-manager.js  # Score tracking
-│   ├── timer.js          # Timer functionality
-│   ├── audio-manager.js  # Sound effects
-│   └── utils.js          # Utility functions
+├── index.html
+├── styles.css
+├── script.js
 ├── configs/
-│   └── level1.json       # Game level configuration
+│   └── level1.json
 ├── assets/
-│   └── audio/            # Sound effect files (optional)
+│   ├── images/
+│   └── sounds/
 └── README.md
-```
 
-## JSON Configuration Format
+🎲 How to Play
 
-Game levels are defined using JSON configuration files. Here's the structure:
+1. 🖱️ Click on differences between two images
+2. 🎯 Earn +10 points per correct click
+3.  💡 Use hints (costs -5 points)
 
-```json
+
+⚙️ JSON Configuration
+
+The game uses JSON files to configure levels. Here's the structure:
+
 {
-  "gameTitle": "Spot the Difference - Classroom Edition",
-  "description": "Find all the differences between these two classroom images.",
-  
+  "gameTitle": "Spot the Difference - Simple Classroom Edition",
+  "description": "Find all the differences between these two classroom images. Look carefully for missing or changed items!",
+  "difficulty": "Medium",
   "theme": "Education",
+  "images": {
+    "image1": "original_classroom.jpg",
+    "image2": "difference_classroom.jpg"
+  },
   "imageUrls": {
-    "image1": "https://example.com/image1.png",
-    "image2": "https://example.com/image2.png"
+    "image1": "https://i.imgur.com/mO7dJdP.png",
+    "image2": "https://i.imgur.com/KpQoqng.png"
   },
   "differences": [
     {
       "id": 1,
-      "description": "Missing book on front desk",
-      "x": 150,
-      "y": 300,
-      "width": 40,
-      "height": 50
+      "x": 509,
+      "y": 255,
+      "width": 92,
+      "height": 99,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 2,
+      "x": 616,
+      "y": 164,
+      "width": 58,
+      "height": 64,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 3,
+      "x": 250,
+      "y": 251,
+      "width": 66,
+      "height": 62,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 4,
+      "x": 107,
+      "y": 356,
+      "width": 68,
+      "height": 38,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 5,
+      "x": 4,
+      "y": 352,
+      "width": 55,
+      "height": 78,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 6,
+      "x": 835,
+      "y": 212,
+      "width": 69,
+      "height": 56,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 7,
+      "x": 805,
+      "y": 297,
+      "width": 213,
+      "height": 81,
+      "description": "Auto-updated difference"
     }
   ],
   "totalDifferences": 7,
@@ -111,188 +134,36 @@ Game levels are defined using JSON configuration files. Here's the structure:
     "estimatedPlayTime": "3-5 minutes"
   }
 }
-```
 
-### Configuration Fields
+🛠️ How This Was Built
 
-#### Required Fields
+🖼️ Image Creation
+Images were generated using Perplexity AI and hosted on Imgur for easy access.
 
-- `gameTitle` (string): Title of the game level
-- `imageUrls` (object): URLs for both images
-  - `image1` (string): URL of the first image
-  - `image2` (string): URL of the second image
-- `differences` (array): Array of difference objects
-  - Each difference must have: `id`, `x`, `y`, `width`, `height`
-- `totalDifferences` (number): Total number of differences
-- `scoreSystem` (object): Scoring configuration
-  - `pointsPerDifference` (number): Points awarded per correct difference
-  - `penaltyForWrongClick` (number): Points deducted for wrong click
+📍 Difference Mapping
+Used https://www.image-map.net/ to visually map difference coordinates. This tool lets you draw rectangles over images and returns pixel coordinates (x, y, width, height) which were copied directly into the JSON configuration.
 
-#### Optional Fields
+📝 JSON Configuration
+All level data is stored in JSON files in the configs/ folder. Each difference entry contains coordinates that are interpreted relative to the original image size and scaled at runtime.
 
-- `description` (string): Description of the level
-- `difficulty` (string): Difficulty level (Easy, Medium, Hard)
-- `theme` (string): Theme category
-- `scoreSystem.maxScore` (number): Maximum possible score (auto-calculated if not provided)
-- `scoreSystem.timeLimit` (number): Time limit in seconds (0 = no limit)
-- `hints` (object): Hint system configuration
-  - `available` (boolean): Whether hints are available
-  - `maxHints` (number): Maximum number of hints allowed
-  - `hintPenalty` (number): Points deducted per hint
-- `metadata` (object): Additional metadata
+💻 Technology Stack
 
-### Coordinate System
+✅ Vanilla JavaScript (no frameworks)
+✅ HTML5 Canvas for rendering
+✅ CSS3 for styling
+✅ JSON for configuration
+✅ LocalStorage for progress saving
+✅ Web Audio API for sounds
 
-- Origin: Top-left corner (0, 0)
-- X-axis: Horizontal distance from left edge (in pixels)
-- Y-axis: Vertical distance from top edge (in pixels)
-- Coordinates are relative to the original image size
-- The game automatically scales coordinates when images are resized
+🌐 Browser Support
 
-## Game Mechanics
+Chrome 90+
+Firefox 88+
+Safari 14+
+Edge 90+
+Mobile browsers
 
-### Scoring
 
-- **Correct Click**: +10 points (configurable)
-- **Wrong Click**: -2 points (configurable)
-- **Hint Used**: -5 points (configurable)
-
-### Hints
-
-- Click the "Hint" button to reveal a random unfound difference
-- Hints are limited per level (default: 3)
-- Each hint deducts points from your score
-
-### Timer
-
-- Optional timer with configurable time limit
-- Timer can be enabled/disabled in settings
-- When time limit is reached, the game ends
-
-## Customization
-
-### Adding New Levels
-
-1. Create a new JSON file in the `configs/` directory
-2. Follow the JSON configuration format
-3. Update `main.js` to load the new level:
-
-```javascript
-async loadLevels() {
-    const config1 = await ConfigLoader.loadConfig('configs/level1.json');
-    const config2 = await ConfigLoader.loadConfig('configs/level2.json');
-    this.levels = [config1, config2];
-    UIController.loadLevels(this.levels);
-}
-```
-
-### Adding Sound Effects
-
-1. Place audio files in `assets/audio/` directory:
-   - `correct.mp3` - Played when difference is found
-   - `wrong.mp3` - Played when wrong click occurs
-   - `complete.mp3` - Played when game is completed
-   - `hint.mp3` - Played when hint is used
-
-2. Uncomment the audio loading code in `js/audio-manager.js`
-
-### Theming
-
-The game supports light and dark themes. Theme colors are defined in CSS variables in `css/style.css`:
-
-```css
-:root {
-    --bg-primary: #f5f5f5;
-    --bg-secondary: #ffffff;
-    --text-primary: #333333;
-    /* ... */
-}
-
-[data-theme="dark"] {
-    --bg-primary: #1a1a1a;
-    --bg-secondary: #2d2d2d;
-    /* ... */
-}
-```
-
-## Browser Support
-
-- Chrome (latest 2 versions)
-- Firefox (latest 2 versions)
-- Safari (latest 2 versions)
-- Edge (latest 2 versions)
-- iOS Safari 12+
-- Chrome Android
-- Firefox Android
-
-## Accessibility
-
-The game includes:
-
-- Keyboard navigation support
-- ARIA labels for screen readers
-- Focus indicators
-- Semantic HTML structure
-- Support for `prefers-reduced-motion`
-- High contrast color schemes
-
-## Performance
-
-- Optimized for fast loading (< 2 seconds on 4G)
-- Responsive image handling
-- Efficient click detection
-- Smooth animations (60 FPS)
-
-## Local Storage
-
-The game saves the following data to browser localStorage:
-
-- **Game Settings**: Sound, timer, theme preferences
-- **Game Scores**: Best scores and statistics per level
-
-## Troubleshooting
-
-### Images Not Loading
-
-- Ensure image URLs are accessible (CORS enabled)
-- Check that URLs are correct in the JSON configuration
-- Verify images are in supported formats (PNG, JPEG, WebP)
-
-### JSON Configuration Errors
-
-- Validate JSON syntax using a JSON validator
-- Ensure all required fields are present
-- Check that coordinate values are valid numbers
-
-### Click Detection Issues
-
-- Ensure coordinates are relative to original image size
-- Verify bounding boxes don't overlap incorrectly
-- Check that images have loaded completely before clicking
-
-## License
-
-MIT License - feel free to use this project for educational or commercial purposes.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Support
-
-For issues, questions, or suggestions, please open an issue on the GitHub repository.
-
-## Credits
+⭐ Credits
 
 Built with vanilla JavaScript, HTML5, and CSS3. No external dependencies required.
-
-## Notes on how this was built
-
-- Level data and differences are driven entirely by JSON configuration files located in the `configs/` folder (for example `configs/level1.json`). This makes adding or editing levels as simple as editing JSON — each difference entry contains an `id`, `x`, `y`, `width`, and `height` that are interpreted relative to the original image size and scaled at runtime.
-
-- The images used for the sample levels were generated using Perplexity (an AI image generation tool) during asset creation. The exact image URLs are referenced in the JSON files under `imageUrls`.
-
-- To find precise difference coordinates I used the visual mapping tool at https://www.image-map.net/ — that site lets you visually draw rectangles/polygons over an image and returns pixel coordinates which were copied into the JSON `differences` array. Using a visual mapper greatly speeds up the process and reduces manual coordinate errors.
-
-If you want, I can add a small helper script to convert annotated image-map exports directly into the JSON format used here.
-
