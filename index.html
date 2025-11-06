@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spot the Difference - An interactive educational game">
+    <!-- Content Security Policy - Permissive for local game development -->
+    <!-- Note: For production, consider a more restrictive CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; img-src * data: blob:; script-src * 'unsafe-inline' 'unsafe-eval' data: blob:; style-src * 'unsafe-inline' data:; font-src * data:; connect-src * data: blob:; frame-src * data:; object-src 'none';">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <title>Spot the Difference Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Home/Menu Screen -->
+    <div id="home-screen" class="screen active">
+        <header class="home-header">
+            <div class="logo-container">
+                <!-- Use an inline placeholder initially to avoid external hotlink 403 errors -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect fill='%23f0f0f0' width='200' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='%23999'%3EEklavya%3C/text%3E%3C/svg%3E" alt="Eklavya Education Logo" id="home-logo" class="home-logo">
+            </div>
+            <h1>Spot the Difference</h1>
+            <p class="subtitle">Test your observation skills!</p>
+        </header>
+        <main class="home-content">
+            <button id="play-btn" class="btn btn-primary" aria-label="Play Game">Play</button>
+            <button id="how-to-play-btn" class="btn btn-secondary" aria-label="How to Play">How to Play</button>
+            <button id="settings-btn-home" class="btn btn-secondary" aria-label="Settings">Settings</button>
+        </main>
+    </div>
+
+    <!-- Level Select Screen -->
+    <div id="level-select-screen" class="screen">
+        <header class="screen-header">
+            <button id="back-to-home" class="btn-back" aria-label="Back to Home">← Back</button>
+            <h2>Select Level</h2>
+        </header>
+        <main class="level-grid" id="level-grid">
+            <!-- Levels will be dynamically loaded here -->
+        </main>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <header class="game-header">
+            <div class="game-info">
+                <div class="score-display">
+                    <span>Score: <span id="current-score">0</span>/<span id="max-score">0</span></span>
+                </div>
+                <div class="timer-display">
+                    <span id="timer-text">00:00</span>
+                </div>
+                <div class="differences-counter">
+                    <span>Found: <span id="found-count">0</span>/<span id="total-count">0</span></span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="hint-btn" class="btn btn-hint" aria-label="Get Hint">💡 Hint</button>
+                <button id="pause-btn" class="btn btn-icon" aria-label="Pause Game">⏸</button>
+                <button id="settings-btn-game" class="btn btn-icon" aria-label="Settings">⚙️</button>
+            </div>
+        </header>
+        <main class="game-content">
+            <div class="loading-spinner" id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading images...</p>
+            </div>
+            <div class="image-container" id="image-container" style="display: none;">
+                <div class="image-wrapper">
+                    <img id="image1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect fill='%23f0f0f0' width='600' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='18' fill='%23999'%3EImage Loading...%3C/text%3E%3C/svg%3E" alt="First image for comparison" loading="eager" referrerpolicy="no-referrer">
+                    <div id="overlay1" class="overlay"></div>
+                </div>
+                <div class="image-wrapper">
+                    <img id="image2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect fill='%23f0f0f0' width='600' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='18' fill='%23999'%3EImage Loading...%3C/text%3E%3C/svg%3E" alt="Second image for comparison" loading="eager" referrerpolicy="no-referrer">
+                    <div id="overlay2" class="overlay"></div>
+                </div>
+            </div>
+            <div class="error-message" id="error-message" style="display: none;">
+                <p id="error-text"></p>
+                <button id="retry-btn" class="btn btn-primary">Retry</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-screen" class="screen">
+        <div class="success-content">
+            <h2>🎉 Congratulations!</h2>
+            <p class="success-message">You found all the differences!</p>
+            <div class="success-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Final Score:</span>
+                    <span class="stat-value" id="final-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time Taken:</span>
+                    <span class="stat-value" id="time-taken">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Accuracy:</span>
+                    <span class="stat-value" id="accuracy">0%</span>
+                </div>
+            </div>
+            <div class="success-actions">
+                <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                <button id="next-level-btn" class="btn btn-secondary" style="display: none;">Next Level</button>
+                <button id="home-from-success-btn" class="btn btn-secondary">Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <div class="settings-content">
+            <header class="settings-header">
+                <h2>Settings</h2>
+                <button id="close-settings-btn" class="btn-close" aria-label="Close Settings">×</button>
+            </header>
+            <main class="settings-options">
+                <div class="setting-item">
+                    <label for="sound-toggle">
+                        <span>Sound Effects</span>
+                        <input type="checkbox" id="sound-toggle" aria-label="Toggle sound effects">
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="timer-toggle">
+                        <span>Timer</span>
+                        <input type="checkbox" id="timer-toggle" aria-label="Toggle timer">
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="theme-select">
+                        <span>Theme</span>
+                        <select id="theme-select" aria-label="Select theme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </label>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="how-to-play-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2>How to Play</h2>
+                <button id="close-how-to-play" class="btn-close" aria-label="Close">×</button>
+            </header>
+            <div class="modal-body">
+                <ol>
+                    <li>Look at the two images side by side</li>
+                    <li>Click on the differences you find</li>
+                    <li>Correct clicks earn 10 points</li>
+                    <li>Wrong clicks deduct 2 points</li>
+                    <li>Find all differences to win!</li>
+                    <li>Use hints if you get stuck (costs 5 points)</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2>Game Paused</h2>
+            </header>
+            <div class="modal-body">
+                <button id="resume-btn" class="btn btn-primary">Resume</button>
+                <button id="quit-btn" class="btn btn-secondary">Quit Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/config-loader.js"></script>
+    <script src="js/score-manager.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/ui-controller.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

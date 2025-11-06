@@ -1,0 +1,90 @@
+{
+  "gameTitle": "Spot the Difference - Simple Classroom Edition",
+  "description": "Find all the differences between these two classroom images. Look carefully for missing or changed items!",
+  "difficulty": "Medium",
+  "theme": "Education",
+  "images": {
+    "image1": "original_classroom.jpg",
+    "image2": "difference_classroom.jpg"
+  },
+  "imageUrls": {
+    "image1": "https://i.imgur.com/mO7dJdP.png",
+    "image2": "https://i.imgur.com/KpQoqng.png"
+  },
+  "differences": [
+    {
+      "id": 1,
+      "x": 509,
+      "y": 255,
+      "width": 92,
+      "height": 99,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 2,
+      "x": 616,
+      "y": 164,
+      "width": 58,
+      "height": 64,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 3,
+      "x": 250,
+      "y": 251,
+      "width": 66,
+      "height": 62,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 4,
+      "x": 107,
+      "y": 356,
+      "width": 68,
+      "height": 38,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 5,
+      "x": 4,
+      "y": 352,
+      "width": 55,
+      "height": 78,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 6,
+      "x": 835,
+      "y": 212,
+      "width": 69,
+      "height": 56,
+      "description": "Auto-updated difference"
+    },
+    {
+      "id": 7,
+      "x": 805,
+      "y": 297,
+      "width": 213,
+      "height": 81,
+      "description": "Auto-updated difference"
+    }
+  ],
+  "totalDifferences": 7,
+  "scoreSystem": {
+    "pointsPerDifference": 10,
+    "maxScore": 70,
+    "timeLimit": 180,
+    "penaltyForWrongClick": -2
+  },
+  "hints": {
+    "available": true,
+    "maxHints": 3,
+    "hintPenalty": -5
+  },
+  "metadata": {
+    "createdDate": "2025-11-05",
+    "targetAudience": "Students and learners",
+    "estimatedPlayTime": "3-5 minutes"
+  }
+}
+

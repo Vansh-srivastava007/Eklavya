@@ -1,0 +1,252 @@
+/* Responsive Design Styles */
+
+/* Mobile: < 768px */
+@media (max-width: 767px) {
+    .home-logo {
+        max-width: 150px;
+        max-height: 75px;
+    }
+
+    .home-header h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .home-content {
+        padding: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Stack images vertically on mobile */
+    .image-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .image-wrapper {
+        max-width: 100%;
+    }
+
+    .game-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .score-display,
+    .timer-display,
+    .differences-counter {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .game-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .screen-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .screen-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .level-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .success-content {
+        padding: 40px 15px;
+    }
+
+    .success-content h2 {
+        font-size: 2rem;
+    }
+
+    .success-stats {
+        padding: 20px;
+    }
+
+    .stat-item {
+        font-size: 1rem;
+    }
+
+    .stat-value {
+        font-size: 1.1rem;
+    }
+
+    .success-actions {
+        flex-direction: column;
+    }
+
+    .success-actions .btn {
+        width: 100%;
+    }
+
+    .settings-content {
+        padding: 20px;
+    }
+
+    .settings-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+
+    .toast {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
+
+/* Tablet: 768px - 1024px */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .image-container {
+        gap: 15px;
+    }
+
+    .image-wrapper {
+        max-width: calc(50% - 10px);
+    }
+
+    .game-info {
+        gap: 20px;
+    }
+
+    .level-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .success-content {
+        padding: 50px 30px;
+    }
+}
+
+/* Desktop: > 1024px */
+@media (min-width: 1025px) {
+    .image-container {
+        gap: 20px;
+    }
+
+    .image-wrapper {
+        max-width: 600px;
+    }
+
+    .home-content {
+        max-width: 500px;
+    }
+
+    .level-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+/* Large Desktop: > 1440px */
+@media (min-width: 1441px) {
+    .image-wrapper {
+        max-width: 700px;
+    }
+
+    .game-header {
+        max-width: 1400px;
+        margin: 0 auto 20px;
+    }
+
+    .image-container {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 767px) and (orientation: landscape) {
+    .home-header {
+        padding: 30px 20px 20px;
+    }
+
+    .home-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .home-content {
+        padding: 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    .btn {
+        width: auto;
+        min-width: 150px;
+    }
+
+    .image-container {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .image-wrapper {
+        max-width: calc(50% - 5px);
+    }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+    .btn {
+        min-height: 48px;
+        padding: 14px 28px;
+    }
+
+    .btn-icon {
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .level-card {
+        padding: 25px;
+    }
+
+    .setting-item input[type="checkbox"] {
+        width: 60px;
+        height: 32px;
+    }
+
+    .setting-item input[type="checkbox"]::before {
+        width: 28px;
+        height: 28px;
+    }
+
+    .setting-item input[type="checkbox"]:checked::before {
+        transform: translateX(28px);
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .image-wrapper img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+

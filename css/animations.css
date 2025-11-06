@@ -1,0 +1,421 @@
+/* Animations and Transitions */
+
+/* Green Circle for Correct Click */
+.correct-mark {
+    position: absolute;
+    border: 4px solid #50c878;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: correctPulse 0.6s cubic-bezier(.2,.9,.3,1);
+    z-index: 10;
+    transition: transform 0.2s ease-out;
+}
+
+.correct-mark.permanent {
+    animation: permanentPulse 0.4s ease-out forwards;
+}
+
+@keyframes correctPulse {
+    0% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* logo float */
+@keyframes floatLogo {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+/* success pop animation */
+@keyframes successPop {
+    0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+    60% { transform: scale(1.03) translateY(-6px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes permanentPulse {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.2);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* Checkmark overlay */
+.checkmark {
+    position: absolute;
+    color: #50c878;
+    font-size: 24px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 11;
+    animation: checkmarkAppear 0.4s cubic-bezier(.2,.9,.3,1);
+    transition: transform 0.2s ease-out;
+}
+
+.checkmark.permanent {
+    animation: permanentCheckmark 0.4s ease-out forwards;
+}
+
+@keyframes checkmarkAppear {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) rotate(-45deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* soft glow for permanent marks */
+.correct-mark.permanent {
+    box-shadow: 0 6px 24px rgba(80,200,120,0.18);
+}
+
+.checkmark.permanent {
+    background: rgba(80,200,120,0.08);
+    border-radius: 50%;
+    padding: 6px;
+    color: #2b8a4a;
+    box-shadow: 0 4px 18px rgba(43,138,74,0.08);
+}
+
+@keyframes permanentCheckmark {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.3) rotate(-45deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.9;
+    }
+}
+
+
+/* Red X for Wrong Click */
+.wrong-mark {
+    position: absolute;
+    color: #e74c3c;
+    font-size: 32px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 10;
+    animation: wrongShake 0.5s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+@keyframes wrongShake {
+    0%, 100% {
+        transform: translate(0, 0) scale(0);
+        opacity: 0;
+    }
+    10% {
+        transform: translate(-5px, 0) scale(1.2);
+        opacity: 1;
+    }
+    20% {
+        transform: translate(5px, 0) scale(1.2);
+    }
+    30% {
+        transform: translate(-5px, 0) scale(1);
+    }
+    40% {
+        transform: translate(5px, 0) scale(1);
+    }
+    50% {
+        transform: translate(0, 0) scale(1);
+    }
+    90% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, 0) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Hint Highlight */
+.hint-highlight {
+    position: absolute;
+    border: 3px dashed #f39c12;
+    border-radius: 8px;
+    background-color: rgba(243, 156, 18, 0.2);
+    pointer-events: none;
+    z-index: 9;
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* Screen Transitions */
+.screen {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Button Hover Effects */
+.btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+    transition: transform 0.1s ease;
+}
+
+/* Level Card Hover */
+.level-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.level-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Toast Notification Animation */
+.toast {
+    animation: toastSlideIn 0.3s ease-out;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.fade-out {
+    animation: toastSlideOut 0.3s ease-in;
+}
+
+@keyframes toastSlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Modal Animation */
+.modal {
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Score Update Animation */
+.score-update {
+    animation: scorePop 0.4s ease-out;
+}
+
+@keyframes scorePop {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+        color: var(--accent-secondary);
+    }
+}
+
+/* Timer Warning Animation */
+.timer-display.warning {
+    animation: timerBlink 1s ease-in-out infinite;
+    color: var(--accent-warning);
+}
+
+.timer-display.danger {
+    animation: timerBlink 0.5s ease-in-out infinite;
+    color: var(--accent-danger);
+}
+
+@keyframes timerBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Loading Spinner */
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Success Screen Celebration */
+.success-content h2 {
+    animation: celebrate 0.6s ease-out;
+}
+
+@keyframes celebrate {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.2) rotate(10deg);
+    }
+    80% {
+        transform: scale(0.95) rotate(-5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Stat Item Animation */
+.stat-item {
+    animation: slideInLeft 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.stat-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.stat-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.stat-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Difference Found Animation */
+.difference-found {
+    animation: differenceFound 0.8s ease-out;
+}
+
+@keyframes differenceFound {
+    0% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    75% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
