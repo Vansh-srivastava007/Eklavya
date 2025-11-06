@@ -135,6 +135,42 @@ The game uses JSON files to configure levels. Here's the structure:
   }
 }
 
+📖 How the Game Uses JSON
+
+The game dynamically loads and interprets the JSON configuration file to set up each level:
+
+1. 📝 Game Initialization:
+   - JavaScript fetches the JSON file from the configs/ folder
+   - Parses game metadata (title, description, difficulty, theme)
+   - Loads image URLs from the imageUrls object
+
+2. 🖼️ Image Rendering:
+   - Both images are displayed side-by-side in the game canvas
+   - Images are scaled based on imageWidth and imageHeight values
+   - The game maintains aspect ratio for responsive display
+
+3. 🎯 Click Detection:
+   - When a player clicks on an image, the game captures x, y coordinates
+   - Compares click position against all difference objects in the JSON
+   - Each difference has x, y, width, height defining a clickable zone
+   - If click falls within any zone, it's marked as a correct find
+
+4. 🎮 Game Mechanics:
+   - scoreSystem object determines points awarded/deducted
+   - pointsPerDifference: +10 points for each correct find
+   - timeLimit: Sets countdown timer (180 seconds)
+
+5. 💡 Hint System:
+   - hints object controls hint availability
+   - maxHints: Player can use up to 3 hints
+   - hintPenalty: Each hint costs -5 points
+   - Hints highlight a random unfound difference zone
+
+6. ✅ Win Condition:
+   - Game tracks found differences against totalDifferences (7)
+   - When all differences are found, level is complete
+   - Final score = (correct finds × 10) - (hints used × 5)
+
 🛠️ How This Was Built
 
 🖼️ Image Creation
